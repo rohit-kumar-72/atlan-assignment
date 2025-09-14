@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostgreSQL SourceSense</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="https://atlan.com/favicon-32x32.png">
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+
+<body>
+    <script>
+        window.env = {
+            WORKFLOW_UI_HOST: "{{ workflow_ui_host }}",
+            WORKFLOW_UI_PORT: "{{ workflow_ui_port }}",
+        }
+    </script>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg"
+                    alt="PostgreSQL Logo" class="logo">
+                <h1>PostgreSQL SourceSense</h1>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="step-list">
+                    <div class="step active" data-step="1">
+                        <div class="step-indicator">1</div>
+                        <span>Credentials</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-indicator">2</div>
+                        <span>Connection</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-indicator">3</div>
+                        <span>Run Extraction</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <div id="page1" class="page active">
+                    <div class="form-group horizontal">
+                        <div class="input-wrapper flex-grow">
+                            <label for="host">Host *</label>
+                            <input type="text" id="host" placeholder="your-postgres-host.com">
+                        </div>
+                        <div class="input-wrapper" style="width: 100px;">
+                            <label for="port">Port *</label>
+                            <input type="text" id="port" value="5432">
+                        </div>
+                    </div>
+
+                    <div class="form-group horizontal">
+                        <div class="input-wrapper flex-half">
+                            <label for="user">Username *</label>
+                            <input type="text" id="user" value="postgres">
+                        </div>
+                        <div class="input-wrapper flex-half">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" placeholder="Password">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="database">Database *</label>
+                        <input type="text" id="database" value="postgres">
+                    </div>
+
+                    <div class="bottom-bar">
+                        <div class="nav-buttons">
+                            <div></div> <button onclick="nextPage()" class="btn btn-primary">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page2" class="page">
+                    <div class="form-group">
+                        <label for="connectionName">Connection Name *</label>
+                        <input type="text" id="connectionName" placeholder="my-development-postgres">
+                    </div>
+                    <p class="help-text">A unique name for this connection in Atlan.</p>
+
+                    <div class="bottom-bar">
+                        <div class="nav-buttons">
+                            <button onclick="previousPage()" class="btn btn-secondary">Previous</button>
+                            <button onclick="nextPage()" class="btn btn-primary">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page3" class="page">
+                    <h2>Ready to Extract</h2>
+                    <p>Click the button below to start the metadata extraction workflow.</p>
+
+                    <div class="bottom-bar">
+                        <div class="nav-buttons">
+                            <button onclick="previousPage()" class="btn btn-secondary">Previous</button>
+                            <button id="runWorkflowButton" class="btn btn-primary">Run</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+
+            <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z"
+                        clip-rule="evenodd" />
+                </svg>
+            </div>
+            <h2>Workflow Started!</h2>
+            <p>Your metadata extraction is running. You can monitor its progress in the dashboard.</p>
+            <div class="modal-actions">
+                <a id="dashboard-link" href="#" class="btn btn-primary" target="_blank">Go to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', path='script.js') }}"></script>
+</body>
+
+</html>

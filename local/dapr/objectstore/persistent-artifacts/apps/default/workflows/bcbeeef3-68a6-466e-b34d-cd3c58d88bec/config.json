@@ -1,0 +1,1 @@
+{"connection": {"host": "aws-1-ap-south-1.pooler.supabase.com", "port": 5432, "user": "postgres.jbandduthpswjijpkquv", "password": {"__atlan_secret_name": "my-postgres-password", "value": "thisisdbpassword"}, "database": "postgres", "name": "test connection"}, "application_name": "sourcesense-atlan", "workflow_id": "bcbeeef3-68a6-466e-b34d-cd3c58d88bec"}
